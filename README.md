@@ -47,6 +47,7 @@ Le détail de tous les coûts est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIR
 | `DATATOURISME_KEY` | Secret | Clé API DATAtourisme |
 | `FT_CLIENT_ID` | Secret | Identifiant client de l'application France Travail |
 | `FT_CLIENT_SECRET` | Secret | Clé secrète de l'application France Travail |
+| `FT_ACTIF` | Variable | `oui` seulement quand `FT_CLIENT_ID` et `FT_CLIENT_SECRET` sont en place ; sans cela le robot ne consulte pas France Travail |
 | `FT_OFFRES` | Variable | `oui` seulement quand France Travail aura accordé l'accès à l'API Offres d'emploi |
 
 Les clés ne doivent jamais être écrites dans un fichier du dépôt.

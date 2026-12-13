@@ -1,7 +1,7 @@
-name: Publier le site
+name: Publier le site sans mise à jour des données (à la main)
+# La publication courante est faite par mise-a-jour.yml (chaque nuit et à chaque modification).
+# Ce fichier reste comme secours : bouton « Run workflow », il publie site/ tel quel.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
