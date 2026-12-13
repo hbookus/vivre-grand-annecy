@@ -65,7 +65,10 @@ Les nombres de places et le taux de couverture viennent de data.caf.fr (Licence 
 - `python3 outils/mobilites.py outils/territoire.json` : où travaillent les habitants de chaque commune, d'après le recensement. Fichier à poser dans `outils/departement/` (adresse et format dans l'en-tête du script). Les communes de moins de 200 actifs ne sont pas détaillées.
 - `python3 outils/baignade.py outils/territoire.json` : sites de baignade surveillés et classement de la dernière saison. Trois fichiers à poser dans `outils/departement/` (adresses dans l'en-tête du script).
 
-Ces deux scripts ne modifient que leur clé dans `site/data.json`. Les fichiers bruts restent hors du dépôt.
+- `python3 outils/petite_enfance.py outils/territoire.json` : nombre de crèches et de relais petite enfance par commune (Insee, base permanente des équipements).
+- `python3 outils/air.py outils/territoire.json` : moyennes annuelles des stations de mesure de l'air (Atmo Auvergne-Rhône-Alpes, licence ODbL : la mention « Source Atmo Auvergne-Rhône-Alpes » doit rester affichée).
+
+Ces scripts ne modifient que leur clé dans `site/data.json`. Les fichiers bruts restent hors du dépôt.
 
 ## Ce que le porteur tient à jour
 
