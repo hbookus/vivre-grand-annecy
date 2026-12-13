@@ -8,7 +8,7 @@
    "maj": "2026-12-13",
    "suite": 0,
    "chg": {
-    "ajouts": 565,
+    "ajouts": 0,
     "retraits": 0,
     "modifs": 0
    }
@@ -22,7 +22,7 @@
    "suite": 0,
    "chg": {
     "ajouts": 0,
-    "retraits": 161,
+    "retraits": 0,
     "modifs": 0
    }
   },
@@ -34,7 +34,7 @@
    "maj": "2026-12-13",
    "suite": 0,
    "chg": {
-    "ajouts": 53,
+    "ajouts": 0,
     "retraits": 0,
     "modifs": 0
    }
@@ -47,8 +47,8 @@
    "maj": "2026-12-13",
    "suite": 0,
    "chg": {
-    "ajouts": 358,
-    "retraits": 120,
+    "ajouts": 0,
+    "retraits": 0,
     "modifs": 0
    }
   },
@@ -61,6 +61,6 @@
    "suite": 0
   }
  },
- "nuit": "2026-12-13T21:33Z",
+ "nuit": "2026-12-13T21:44Z",
  "corrections": []
 }
