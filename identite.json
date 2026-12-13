@@ -1,0 +1,19 @@
+{
+ "nom": "Vivre dans le Grand Annecy",
+ "cas": "neutre",
+ "source": "Identité neutre de démonstration : aucune charte de la collectivité reprise, pas de logo",
+ "couleurs": {
+  "principale": "#17566d",
+  "secondaire": "#1F6F8B",
+  "accent": "#b5532b",
+  "fond": "#f6f8fa",
+  "clair": "#a9cfdc"
+ },
+ "polices": {
+  "titres": {"nom": "Raleway", "licence": "SIL OFL 1.1", "fichiers": ["fonts/raleway-latin-wght-normal.woff2", "fonts/raleway-latin-ext-wght-normal.woff2"]},
+  "texte": {"nom": "Open Sans", "licence": "SIL OFL 1.1", "fichiers": ["fonts/open-sans-latin-wght-normal.woff2", "fonts/open-sans-latin-ext-wght-normal.woff2"]}
+ },
+ "logo": {"fichier": "", "accord": ""},
+ "emblème_svg": "",
+ "ton": {"promesse": "", "valeurs": [], "mots": [], "a_eviter": ["paradis", "havre de paix", "authentique", "incontournable"]}
+}

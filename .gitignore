@@ -1,0 +1,6 @@
+outils/src/
+outils/departement/
+outils/national/
+outils/photos-candidats/
+__pycache__/
+*.tmp
