@@ -60,6 +60,13 @@ Onglet **Actions** → « Mise à jour des données et publication » → **Run 
 
 Les nombres de places et le taux de couverture viennent de data.caf.fr (Licence Ouverte 2.0). Ils sont annuels : le robot de nuit ne les relit pas. Pour les rafraîchir : `python3 outils/caf.py outils/territoire.json`, puis enregistrer `site/data.json`. La Caf ne publie le détail par commune que pour les communes de plus de 10 000 habitants ; les autres voient le chiffre de l'intercommunalité.
 
+## Une fois par an : lieux de travail (Insee) et baignade (ministère de la Santé)
+
+- `python3 outils/mobilites.py outils/territoire.json` : où travaillent les habitants de chaque commune, d'après le recensement. Fichier à poser dans `outils/departement/` (adresse et format dans l'en-tête du script). Les communes de moins de 200 actifs ne sont pas détaillées.
+- `python3 outils/baignade.py outils/territoire.json` : sites de baignade surveillés et classement de la dernière saison. Trois fichiers à poser dans `outils/departement/` (adresses dans l'en-tête du script).
+
+Ces deux scripts ne modifient que leur clé dans `site/data.json`. Les fichiers bruts restent hors du dépôt.
+
 ## Ce que le porteur tient à jour
 
 Textes d'accueil, anecdotes, référents, dates des rencontres, témoignages. Le détail est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md).

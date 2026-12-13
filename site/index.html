@@ -854,6 +854,12 @@ function carbuHTML(lat,lon,row){const S=items("carbu").map(x=>({...x,d:km([lat,l
  const moins=k=>S.filter(x=>x.p[k]).sort((a,b)=>a.p[k][0]-b.p[k][0]||a.d-b.d)[0],g=moins("Gazole"),e=moins("E10")||moins("SP95"),ek=e&&(e.p.E10?"E10":"SP95");
  const px=(x,k)=>fP(x.p[k][0])+" le litre · prix du "+dFr(x.p[k][1]).slice(0,5);
  return `<div class="bloc" data-src="auto" data-lbl="Automatique : prix-carburants.gouv.fr"><h3>${T("Faire le plein")}</h3><p style="font-size:.88rem;margin:4px 0"><b>${S.length}</b> station${S.length>1?"s":""} à moins de 10 km.</p><ul class="near">${row("⛽","#795548","Gazole, le moins cher",g,g&&px(g,"Gazole"))}${row("⛽","#795548",ek==="E10"?"SP95-E10, le moins cher":"SP95, le moins cher",e,e&&px(e,ek))}${(S[0]!==g&&S[0]!==e)?row("⛽","#795548","Station la plus proche",S[0],prixTxt(S[0].p)):""}</ul><p class="fid" style="margin:6px 0 0">${T("Prix déclarés par les stations (prix-carburants.gouv.fr), relevés chaque nuit : ils peuvent avoir changé depuis.")}</p></div>`}
+const QEAU={Excellent:"excellente",Bon:"bonne",Suffisant:"suffisante",Insuffisant:"insuffisante"};   // classement des eaux de baignade
+// Où travaillent les habitants (Insee, flux domicile-travail) : la commune de l'adresse, puis tout le territoire
+function mobHTML(c){const K=D.mob;if(!K||!K.tout)return"";const n=v=>typeof v==="number"&&isFinite(v)?v:0,m=c&&K.com?K.com[c.i]:null,P=COM[K.pole];
+ const l=[];if(m&&n(m.a)){const p=[`${n(m.sp)} % sur place`];if(P&&c.i!==K.pole)p.push(`${n(m.po)} % à ${esc(P.n)}`);p.push(`${n(m.ch)} % en Suisse`);l.push(`<li>À ${esc(c.n)}, sur ${fmtN(n(m.a))} habitants qui ont un emploi : ${p.join(", ")}.</li>`)}
+ l.push(`<li>Dans tout le Grand Annecy, sur ${fmtN(n(K.tout.a))} : ${n(K.tout.te)} % travaillent dans l'agglomération, ${n(K.tout.ch)} % en Suisse.</li>`);
+ return `<div class="bloc" data-src="auto" data-lbl="Automatique : Insee"><h3 style="font-family:'Raleway';font-size:.95rem">Où travaillent les habitants</h3><ul style="margin:4px 0 0;padding-left:18px;font-size:.88rem">${l.join("")}</ul><p class="fid" style="margin:6px 0 0">Recensement${n(K.an)?" "+n(K.an):""}, lieu de travail déclaré par les habitants. Source : Insee, mobilités professionnelles.</p></div>`}
 // Accueil des moins de 3 ans (Caf) : chiffres de l'intercommunalité, et de la commune quand la Caf les publie (plus de 10 000 habitants)
 function cafTxt(c){const K=D.caf;if(!K)return"";const n=v=>typeof v==="number"&&isFinite(v)?v:0,e=Object.values(K.epci||{})[0],m=c&&K.com?K.com[c.i]:null;
  const f=(b,ou)=>b&&n(b.pl)?`${ou}, <b>${fmtN(n(b.pl))}</b> places${n(b.tx)?`, soit ${Math.round(n(b.tx))} pour 100 enfants`:""}${n(b.cr)&&n(b.am)?` (${fmtN(n(b.cr))} en crèche, ${fmtN(n(b.am))} chez une assistante maternelle)`:""}`:"";
@@ -867,6 +873,7 @@ function analyse(lat,lon,label){if(!map)ensureMap();const c=communeAt(lat,lon);d
  const ecM=plusProches(sel("ME"),lat,lon,2),col=plusProches(sel("C"),lat,lon,1)[0],sc=secteur(c,lat,lon),lyc=plusProches(sel("LP"),lat,lon,1)[0];
  const arr=plusProches(D.arrets.map(a=>({lat:a[1],lon:a[2],t:a[0],s:a[4],c:a[3]})),lat,lon,1)[0];
  const gare=plusProches(eq("gare"),lat,lon,1)[0],hop=plusProches(eq("Hôpital").concat(eq("Etablissement hospitalier").filter(x=>/Clinique/.test(x.t))),lat,lon,1)[0];
+ const baig=plusProches((D.baig||[]).map(b=>({t:b[0],lat:b[1],lon:b[2],s:[(COM[b[3]]||{}).n,QEAU[b[4]]?"qualité de l'eau : "+QEAU[b[4]]+(b[5]?" (classement "+b[5]+")":""):""].filter(Boolean).join(" · ")})),lat,lon,1)[0];
  const pisc=plusProches(eq("Piscine"),lat,lon,1)[0],med=plusProches(eq("Centre de documentation"),lat,lon,1)[0],pos=plusProches(eq("Poste"),lat,lon,1)[0];
  const IT={};["medecins","soignants","pharma","etabsante","alim","services","jeux","irve","heberg"].forEach(k=>IT[k]=items(k));
  const medG=plusProches(IT.medecins,lat,lon,1)[0],nbMed=IT.medecins.filter(x=>km([lat,lon],[x.lat,x.lon])<10).length;
@@ -934,12 +941,13 @@ function analyse(lat,lon,label){if(!map)ensureMap();const c=communeAt(lat,lon);d
    ${row("🏛","#6b7280","Votre mairie",mai,mai&&((mai.hor?"Ouverte "+mai.hor:"")+(mai.tel?" · ☎ "+mai.tel:"")))}
    ${row("🤝","#6b7280","France services (aide aux démarches)",fs,fs&&((fs.hor||"")+(fs.tel?" · ☎ "+fs.tel:"")))}
    ${row("✉","#6b7280","Bureau de poste",pos,"")}</ul>`)}
-  ${sec("loisirs","Loisirs et sorties","Offices de tourisme (DATAtourisme), IGN, OpenStreetMap","Automatique : DATAtourisme, IGN, OpenStreetMap",`<ul class="near">
+  ${sec("loisirs","Loisirs et sorties","Offices de tourisme (DATAtourisme), IGN, OpenStreetMap, ministère de la Santé","Automatique : DATAtourisme, IGN, OpenStreetMap, ministère de la Santé",`<ul class="near">
+   ${row("🏖","#1F6F8B","Baignade surveillée",baig,baig&&baig.s)}
    ${row("🏊","#4f7a45","Piscine",pisc,"")}
    ${row("📚","#b9772c","Médiathèque",med,"")}</ul>${dehorsHTML(lat,lon,row)}${agendaHTML(lat,lon)}`)}
   ${sec("loger","Se loger","Loyers, ventes, DPE, fibre, eau, risques","Automatique : loyers, DVF, ADEME, Arcep, Hub'eau, Géorisques",`${c?statsHTML(c):""}
    ${heb.length?`<div class="bloc"><h3>Pour les premières semaines</h3><ul class="near">${heb.map(x=>row("🛏","#7e57c2",x.ty,x,"")).join("")}</ul><p class="fid" style="margin:6px 0 0">Hôtels, gîtes et chambres d'hôtes proches. Les logements à louer à l'année ne figurent dans aucune donnée publique : le référent logement vous oriente.</p></div>`:""}`)}
-  ${sec("travail","Travailler","France Travail","Automatique : France Travail",`${emploiHTML(lat,lon)}${travailHTML(lat,lon,row)}`)}
+  ${sec("travail","Travailler","Insee, France Travail","Automatique : Insee, France Travail",`${mobHTML(c)}${emploiHTML(lat,lon)}${travailHTML(lat,lon,row)}`)}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn small" id="copRes">Copier ce résumé</button><button class="btn small ghost" id="voirCom">Fiche de ${c?esc(c.n):"la commune"}</button><span class="copyok" id="copok"></span></div>`;
  navThemes();
  const s=$('#selTrav');s.value=Math.min(saved,POLES_T().length-1);const majT=()=>{const p=POLES_T()[+s.value];try{localStorage.setItem('gax-trav',s.value)}catch(e){}const d=km([lat,lon],[p.lat,p.lon]);
@@ -1079,7 +1087,7 @@ const THEMES=[
   f:[[A,"Entreprises qui recrutent, événements, agences","France Travail, chaque nuit"],[A,"Offres d'emploi détaillées","France Travail (accès demandé)"],[A,"Offres de la fonction publique","Choisir le service public"]],
   l:[["France Travail","Offres et accompagnement","https://www.francetravail.fr/"],["Choisir le service public","Offres des collectivités","https://choisirleservicepublic.gouv.fr/"]],c:"Développement économique de la collectivité (à désigner)"},
  {id:"loisirs",t:"Sortir et se dépenser",p:["Piscines, gymnases, aires de jeux, bibliothèques, restaurants : sur la carte.","Sorties et balades des offices de tourisme : reprises chaque nuit, dès que l'accès DATAtourisme est accordé.","Associations de sport, de culture et de loisirs : reprises du répertoire national des associations."],
-  f:[[A,"Sport, aires de jeux, culture, restaurants","IGN BD TOPO, OpenStreetMap"],[A,"Sorties, balades, sites, producteurs","DATAtourisme (offices de tourisme), chaque nuit"],[A,"Associations","répertoire national des associations"]],
+  f:[[A,"Sport, aires de jeux, culture, restaurants","IGN BD TOPO, OpenStreetMap"],[A,"Sorties, balades, sites, producteurs","DATAtourisme (offices de tourisme), chaque nuit"],[A,"Qualité des eaux de baignade","ministère de la Santé, chaque saison"],[A,"Associations","répertoire national des associations"]],
   l:[["Lac d'Annecy Tourisme","Idées de sorties","https://www.lac-annecy.com/"]],c:"Office de tourisme et services vie associative (à désigner)"},
  {id:"demarches",t:"Démarches",p:["Changement d'adresse en une seule démarche en ligne.","Mairies, France services, CAF, CPAM, France Travail, CCAS : sur la carte, avec horaires et téléphone.","Inscription sur les listes électorales de la nouvelle commune.","Fibre : vérifier l'éligibilité du futur logement, utile pour le télétravail."],
   f:[[A,"Mairies, France services, CAF… avec horaires","annuaire de l'administration (service-public.fr)"],[A,"Fibre et internet","Arcep, chaque trimestre"]],

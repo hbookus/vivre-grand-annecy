@@ -346,7 +346,8 @@ def assembler():
         try:
             avant = json.load(open(ancien, encoding="utf-8"))
             D["ft"] = avant.get("ft") or D["ft"]
-            if avant.get("caf"): D["caf"] = avant["caf"]   # accueil des moins de 3 ans (caf.py), gardé d'une construction à l'autre
+            for cle in ("caf", "mob", "baig"):   # compléments (caf.py, mobilites.py, baignade.py), gardés d'une construction à l'autre
+                if avant.get(cle): D[cle] = avant[cle]
         except Exception: pass
     try:  # contour du territoire (estompe l'extérieur sur la carte) ; facultatif si shapely est absent
         from shapely.geometry import shape
