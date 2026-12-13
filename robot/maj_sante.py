@@ -121,7 +121,7 @@ def main():
     nouveaux_f = []
     for x in fin_src:
         c = x.get("com_code")
-        nom = titre(x.get("rslongue") or x.get("rs")).replace("Chru d'Orleans", "CHU d'Orléans").replace("Chr d'Orleans", "CHU d'Orléans")
+        nom = titre(x.get("rslongue") or x.get("rs"))
         ancien = anciens_f.get((norm(nom), c))
         lab = ancien[0] if ancien else CAT.get(x.get("libcategetab"))
         if ancien:

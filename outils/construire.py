@@ -284,7 +284,7 @@ def assembler():
         c = x.get("com_code"); lab = FIN.get(x.get("libcategetab"))
         if not lab or not x.get("coord") or re.search(r"(?i)institut|formation|lactarium|ifsi|école|ecole|hospitalisation à domicile", x.get("rs") or ""): continue
         if c not in S and not (c in ring and lab in CFG.get("finess_anneau", [])): continue
-        L["finess"].append([lab, re.sub(r"\b(D'|De |Du |La |Le |Les |Des |Et )", lambda m: m.group(1).lower(), (x.get("rslongue") or x.get("rs") or "").title()).replace("Chru d'Orleans", "CHU d'Orléans").replace("Chr d'Orleans", "CHU d'Orléans"), x.get("address") or "", round(x["coord"]["lat"], 5), round(x["coord"]["lon"], 5), c, x.get("telephone") or ""])
+        L["finess"].append([lab, re.sub(r"\b(D'|De |Du |La |Le |Les |Des |Et )", lambda m: m.group(1).lower(), (x.get("rslongue") or x.get("rs") or "").title()), x.get("address") or "", round(x["coord"]["lat"], 5), round(x["coord"]["lon"], 5), c, x.get("telephone") or ""])
     MAP = CFG["osm_map"]
     for fichier, regles in MAP.items():
         for x in osm(fichier):
@@ -343,7 +343,10 @@ def assembler():
     D["cfg"] = reglages_robot(D)
     ancien = os.path.join(OUT, "data.json")
     if os.path.exists(ancien):
-        try: D["ft"] = json.load(open(ancien, encoding="utf-8")).get("ft") or D["ft"]
+        try:
+            avant = json.load(open(ancien, encoding="utf-8"))
+            D["ft"] = avant.get("ft") or D["ft"]
+            if avant.get("caf"): D["caf"] = avant["caf"]   # accueil des moins de 3 ans (caf.py), gardé d'une construction à l'autre
         except Exception: pass
     try:  # contour du territoire (estompe l'extérieur sur la carte) ; facultatif si shapely est absent
         from shapely.geometry import shape

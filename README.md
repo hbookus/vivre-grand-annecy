@@ -56,6 +56,10 @@ Les clés ne doivent jamais être écrites dans un fichier du dépôt.
 
 Onglet **Actions** → « Mise à jour des données et publication » → **Run workflow**.
 
+## Une fois par an : accueil des moins de 3 ans (Caf)
+
+Les nombres de places et le taux de couverture viennent de data.caf.fr (Licence Ouverte 2.0). Ils sont annuels : le robot de nuit ne les relit pas. Pour les rafraîchir : `python3 outils/caf.py outils/territoire.json`, puis enregistrer `site/data.json`. La Caf ne publie le détail par commune que pour les communes de plus de 10 000 habitants ; les autres voient le chiffre de l'intercommunalité.
+
 ## Ce que le porteur tient à jour
 
 Textes d'accueil, anecdotes, référents, dates des rencontres, témoignages. Le détail est dans [GUIDE-GESTIONNAIRE.md](GUIDE-GESTIONNAIRE.md).

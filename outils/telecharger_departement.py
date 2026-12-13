@@ -124,6 +124,9 @@ for cle, nom in (("gtfs", "cars"), ("gtfs_trains", "trains")):
 if "--associations" in sys.argv:
     etape("Associations (RNA)", os.path.join(NAT, "waldec.parquet"),
           lambda p: ecrire(p, get(U.get("rna", "https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/rna/waldec.parquet"), timeout=1800)))
+    # La nomenclature nationale des associations n'est publiée en données ouvertes que par Orléans Métropole
+    # (fiche data.gouv.fr « Répertoire national des associations - Nomenclature WALDEC »). Elle est la même
+    # pour toute la France : un seul téléchargement, puis le fichier gardé dans national/ est réutilisé.
     etape("Nomenclature des associations", os.path.join(NAT, "nomenclature_waldec.json"), lambda p: ecrire(p, get(
         U.get("rna_nomenclature", "https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/rna-associations-nomenclature-waldec/exports/json"))))
 else:

@@ -35,10 +35,11 @@ def nom(n):
 
 TOKEN = "https://entreprise.francetravail.fr/connexion/oauth2/access_token?realm=%2Fpartenaire"
 API = "https://api.francetravail.io/partenaire/"
-BASSIN = ("BASBMO", "2420")          # bassin d'emploi de Gien (référentiel France Travail)
-CENTRES = [("45155", 25), ("45315", 20), ("45187", 15), ("45087", 15)]  # Gien, Sully, Lorris, Châtillon
+# Bassin d'emploi, communes centres et département viennent de data.json → cfg : aucun territoire par défaut,
+# pour ne jamais interroger France Travail sur un autre territoire que celui du site.
+CENTRES = []
 GRANDS_DOMAINES = "ABCDEFGHIJKLMN"
-DEP = "45"   # remplacé au lancement par data.json → cfg.dep
+DEP = ""     # rempli au lancement par data.json → cfg.dep
 
 
 def jeton(cid, secret, scope):
@@ -106,7 +107,7 @@ def evenements(cid, sec):
             for e in r.get("content") or [] if e.get("latitude")]
 
 
-def chiffres(cid, sec, bassin=BASSIN, libelle="bassin d'emploi de Gien"):
+def chiffres(cid, sec, bassin, libelle="bassin d'emploi"):
     tok = jeton(cid, sec, "api_stats-offres-demandes-emploiv1 offresetdemandesemploi")
     r = appel(tok, "stats-offres-demandes-emploi/v1/indicateur/stat-offres",
               {"codeTypeTerritoire": bassin[0], "codeTerritoire": bassin[1], "codeTypeActivite": "CUMUL",
@@ -136,16 +137,19 @@ def main():
     communes = {c["i"] for c in D["communes"]}
     ft = D.get("ft") or {}
     erreurs = []
-    # Réglages propres au territoire (data.json → "cfg"), sinon ceux du Pays Giennois
+    # Réglages propres au territoire (data.json → "cfg") : sans eux, rien n'est interrogé
     cfg = D.get("cfg") or {}
+    if not cfg.get("dep") or not cfg.get("centres"):
+        msg = "Réglages du territoire absents de data.json (cfg.dep, cfg.centres) : rien n'est modifié."
+        for c in ("ag", "lbb", "ev"):
+            journal.noter(dossier, "ft_" + c, False, msg)
+        sys.exit(msg)
     global DEP
     DEP = str(cfg.get("dep") or DEP)
     centres = [tuple(x) for x in cfg["centres"]] if cfg.get("centres") else None
     taches = [("ag", lambda: agences(cid, sec)), ("lbb", lambda: entreprises(cid, sec, communes, centres)),
               ("ev", lambda: evenements(cid, sec))]
-    if not cfg:
-        taches.append(("off", lambda: chiffres(cid, sec)))
-    elif cfg.get("bassin"):
+    if cfg.get("bassin"):
         taches.append(("off", lambda: chiffres(cid, sec, tuple(cfg["bassin"]), cfg.get("bassin_nom", "bassin d'emploi"))))
     for cle, fn in taches:
         n0 = len(erreurs)
