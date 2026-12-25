@@ -2,23 +2,23 @@
  "sources": {
   "tourisme": {
    "lib": "Sorties, balades et lieux (DATAtourisme)",
-   "essai": "2026-12-24",
+   "essai": "2026-12-25",
    "vu": true,
    "ok": true,
-   "maj": "2026-12-24",
+   "maj": "2026-12-25",
    "suite": 0,
    "chg": {
     "ajouts": 0,
-    "retraits": 0,
+    "retraits": 1,
     "modifs": 1
    }
   },
   "sante": {
    "lib": "Professionnels et lieux de santé (Assurance maladie, FINESS)",
-   "essai": "2026-12-24",
+   "essai": "2026-12-25",
    "vu": true,
    "ok": true,
-   "maj": "2026-12-24",
+   "maj": "2026-12-25",
    "suite": 0,
    "chg": {
     "ajouts": 0,
@@ -28,39 +28,39 @@
   },
   "carbu": {
    "lib": "Prix des carburants (prix-carburants.gouv.fr)",
-   "essai": "2026-12-24",
+   "essai": "2026-12-25",
    "vu": true,
    "ok": true,
-   "maj": "2026-12-24",
+   "maj": "2026-12-25",
    "suite": 0,
    "chg": {
-    "ajouts": 0,
+    "ajouts": 1,
     "retraits": 0,
-    "modifs": 25
+    "modifs": 31
    }
   },
   "dae": {
    "lib": "Défibrillateurs (Géo'DAE)",
-   "essai": "2026-12-24",
+   "essai": "2026-12-25",
    "vu": true,
    "ok": true,
-   "maj": "2026-12-24",
+   "maj": "2026-12-25",
    "suite": 0,
    "chg": {
-    "ajouts": 3,
+    "ajouts": 0,
     "retraits": 0,
     "modifs": 0
    }
   },
   "controle": {
    "lib": "Contrôle avant publication",
-   "essai": "2026-12-24",
+   "essai": "2026-12-25",
    "vu": true,
    "ok": true,
-   "maj": "2026-12-24",
+   "maj": "2026-12-25",
    "suite": 0
   }
  },
- "nuit": "2026-12-24T10:52Z",
+ "nuit": "2026-12-25T11:00Z",
  "corrections": []
 }
